@@ -1,0 +1,33 @@
+{
+  "name": "learning_typescript",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack",
+    "watch": "webpack --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/express": "^5.0.6",
+    "@types/lodash": "^4.17.24",
+    "@types/node": "^25.0.10",
+    "express": "^5.2.1",
+    "ts-loader": "^9.5.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "lodash": "^4.17.23",
+    "reflect-metadata": "^0.2.2",
+    "sweetalert2": "^11.26.17"
+  }
+}

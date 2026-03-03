@@ -1,0 +1,193 @@
+/* src/css/style.css */
+:root {
+  --card-size: 120px;
+  --gap: 15px;
+  --primary-color: #2c3e50;
+  --secondary-color: #ecf0f1;
+  --accent-color: #3498db;
+  --danger-color: #e74c3c;
+  --success-color: #2ecc71;
+  --text-color: #333;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-color);
+}
+
+/* --- MÀN HÌNH LOGIN --- */
+#login-screen {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h2 {
+  color: var(--primary-color);
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box; /* Quan trọng để không bị vỡ layout */
+  transition: border-color 0.3s;
+}
+
+.login-box input:focus {
+  border-color: var(--accent-color);
+  outline: none;
+}
+
+/* --- MÀN HÌNH GAME --- */
+#game-screen {
+  width: 100%;
+  max-width: 800px;
+  display: flex; /* Flex để căn giữa nội dung bên trong nếu cần */
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 15px 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.game-header h3 {
+  margin: 0;
+  color: var(--primary-color);
+}
+
+/* --- BUTTONS --- */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: white;
+  width: 100%; /* Full width ở màn login */
+  font-size: 16px;
+}
+
+.btn-secondary {
+  background-color: #f1c40f;
+  color: #333;
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: white;
+  margin-left: 10px;
+}
+
+/* --- BÀN CỜ (BOARD) --- */
+#board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  perspective: 1000px;
+}
+
+/* --- THẺ BÀI (CARD 3D) --- */
+.card {
+  width: var(--card-size);
+  height: var(--card-size);
+  cursor: pointer;
+  position: relative;
+  user-select: none; /* Không cho bôi đen text */
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* Mặt úp (Dấu ?) */
+.card-front {
+  background-color: var(--primary-color);
+  color: rgba(255,255,255,0.5);
+}
+
+/* Mặt ngửa (Ảnh) */
+.card-back {
+  background-color: white;
+  transform: rotateY(180deg);
+  border: 2px solid var(--primary-color);
+}
+
+.card-back img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+/* Hiệu ứng khi Match */
+.card.matched .card-inner {
+  box-shadow: 0 0 15px var(--success-color);
+}
